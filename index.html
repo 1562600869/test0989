@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语高频词汇可视化工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 英语高频词汇可视化</h1>
+            <p class="subtitle">粘贴你的英文文章，一键生成词云与高频词统计</p>
+        </header>
+
+        <section class="input-section">
+            <label for="textInput">请输入或粘贴英文文章：</label>
+            <textarea 
+                id="textInput" 
+                placeholder="Paste your English article here...&#10;例如：The quick brown fox jumps over the lazy dog. The dog was not happy about it..."
+                rows="8"
+            ></textarea>
+            <div class="button-group">
+                <button id="analyzeBtn" class="btn btn-primary">📈 分析</button>
+                <button id="resetBtn" class="btn btn-secondary">🔄 重置</button>
+            </div>
+            <p id="stats" class="stats"></p>
+        </section>
+
+        <div class="content-grid">
+            <section class="wordcloud-section">
+                <h2>☁️ 词云</h2>
+                <div class="canvas-container">
+                    <canvas id="wordcloudCanvas" width="700" height="500"></canvas>
+                </div>
+            </section>
+
+            <section class="topwords-section">
+                <h2>🏆 Top 20 高频词</h2>
+                <div class="table-container">
+                    <table id="topWordsTable">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>单词</th>
+                                <th>出现次数</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topWordsBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
